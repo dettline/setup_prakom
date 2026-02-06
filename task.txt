@@ -1,0 +1,15 @@
+04 Februari 2026
+- Buat BASE URL -> Not Yet
+- Styling Navbar -> Done
+- Buat Footer -> Not Yet
+
+09 Februari 2026
+- Setup BASE URL ulang
+- Buat Basic CRUD Kelas & Kategori
+
+10 Februari 2026
+- Buat Basic CRUD Siswa & Aspirasi
+
+11 Februari 2026
+- Buat Basic CRUD Feedback
+- Buat Filter data aspirasi
