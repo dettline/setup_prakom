@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 02 Feb 2026 pada 09.28
+-- Waktu pembuatan: 11 Feb 2026 pada 05.36
 -- Versi server: 10.3.16-MariaDB
 -- Versi PHP: 7.3.8
 
@@ -35,7 +35,7 @@ CREATE TABLE `tb_aspirasi` (
   `lokasi` varchar(50) NOT NULL,
   `isi_aspirasi` varchar(150) NOT NULL,
   `status` enum('menunggu','proses','selesai') DEFAULT 'menunggu',
-  `foto` varchar(255) NOT NULL,
+  `foto` varchar(255) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
@@ -84,7 +84,7 @@ CREATE TABLE `tb_kelas` (
 --
 
 INSERT INTO `tb_kelas` (`id_kelas`, `nama_kelas`, `tahun_ajaran`, `created_at`) VALUES
-(1, 'admin', '2000/2001', '2026-02-02 08:20:21');
+(1, 'X Rekayasa Perangkat Lunak', '2024/2025', '2026-02-09 05:05:29');
 
 -- --------------------------------------------------------
 
@@ -109,7 +109,7 @@ CREATE TABLE `tb_user` (
 --
 
 INSERT INTO `tb_user` (`id_user`, `nis`, `nama`, `email`, `password`, `jenis_kelamin`, `id_kelas`, `role`, `created_at`) VALUES
-(1, '1', 'Abdul Jabbar', 'admin@gmail.com', '21232f297a57a5a743894a0e4a801fc3', 'L', 1, 'admin', '2026-02-02 08:26:04');
+(1, '1', 'Dettline', 'admin@gmail.com', '21232f297a57a5a743894a0e4a801fc3', 'L', 1, 'admin', '2026-02-09 05:05:29');
 
 --
 -- Indexes for dumped tables
@@ -120,16 +120,16 @@ INSERT INTO `tb_user` (`id_user`, `nis`, `nama`, `email`, `password`, `jenis_kel
 --
 ALTER TABLE `tb_aspirasi`
   ADD PRIMARY KEY (`id_aspirasi`),
-  ADD KEY `fk_user_aspirasi` (`id_user`),
-  ADD KEY `fk_kategori_aspirasi` (`id_kategori`);
+  ADD KEY `id_user` (`id_user`),
+  ADD KEY `id_kategori` (`id_kategori`);
 
 --
 -- Indeks untuk tabel `tb_feedback`
 --
 ALTER TABLE `tb_feedback`
   ADD PRIMARY KEY (`id_feedback`),
-  ADD KEY `fk_user_feedback` (`id_user`),
-  ADD KEY `fk_aspirasi_feedback` (`id_aspirasi`);
+  ADD KEY `id_user` (`id_user`),
+  ADD KEY `id_aspirasi` (`id_aspirasi`);
 
 --
 -- Indeks untuk tabel `tb_kategori`
@@ -149,7 +149,7 @@ ALTER TABLE `tb_kelas`
 ALTER TABLE `tb_user`
   ADD PRIMARY KEY (`id_user`),
   ADD UNIQUE KEY `nis` (`nis`),
-  ADD KEY `fk_kelas` (`id_kelas`);
+  ADD KEY `id_kelas` (`id_kelas`);
 
 --
 -- AUTO_INCREMENT untuk tabel yang dibuang
@@ -193,21 +193,21 @@ ALTER TABLE `tb_user`
 -- Ketidakleluasaan untuk tabel `tb_aspirasi`
 --
 ALTER TABLE `tb_aspirasi`
-  ADD CONSTRAINT `fk_kategori_aspirasi` FOREIGN KEY (`id_kategori`) REFERENCES `tb_kategori` (`id_kategori`) ON DELETE CASCADE,
-  ADD CONSTRAINT `fk_user_aspirasi` FOREIGN KEY (`id_user`) REFERENCES `tb_user` (`id_user`) ON DELETE CASCADE;
+  ADD CONSTRAINT `tb_aspirasi_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `tb_user` (`id_user`) ON DELETE CASCADE,
+  ADD CONSTRAINT `tb_aspirasi_ibfk_2` FOREIGN KEY (`id_kategori`) REFERENCES `tb_kategori` (`id_kategori`) ON DELETE CASCADE;
 
 --
 -- Ketidakleluasaan untuk tabel `tb_feedback`
 --
 ALTER TABLE `tb_feedback`
-  ADD CONSTRAINT `fk_aspirasi_feedback` FOREIGN KEY (`id_aspirasi`) REFERENCES `tb_aspirasi` (`id_aspirasi`) ON DELETE CASCADE,
-  ADD CONSTRAINT `fk_user_feedback` FOREIGN KEY (`id_user`) REFERENCES `tb_user` (`id_user`) ON DELETE CASCADE;
+  ADD CONSTRAINT `tb_feedback_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `tb_user` (`id_user`) ON DELETE CASCADE,
+  ADD CONSTRAINT `tb_feedback_ibfk_2` FOREIGN KEY (`id_aspirasi`) REFERENCES `tb_aspirasi` (`id_aspirasi`) ON DELETE CASCADE;
 
 --
 -- Ketidakleluasaan untuk tabel `tb_user`
 --
 ALTER TABLE `tb_user`
-  ADD CONSTRAINT `fk_kelas` FOREIGN KEY (`id_kelas`) REFERENCES `tb_kelas` (`id_kelas`) ON DELETE CASCADE;
+  ADD CONSTRAINT `tb_user_ibfk_1` FOREIGN KEY (`id_kelas`) REFERENCES `tb_kelas` (`id_kelas`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
